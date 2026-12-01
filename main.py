@@ -219,7 +219,7 @@ class HudOption(SpinnerOption):
         super().__init__(**kw)
         self.background_normal = ""
         self.background_down = ""
-        self.background_color = rgba_of("#101f31")
+        self.background_color = rgba_of("#d5e0ed")
         self.color = P["text"]
         self.font_size = sp(13)
         self.height = dp(44)
@@ -228,7 +228,7 @@ class HudOption(SpinnerOption):
 def hud_spinner(text, values, height=44):
     """Drop-down in the navy look: dark field, light text."""
     return Spinner(text=text, values=tuple(values), size_hint_y=None, height=dp(height), font_size=sp(13),
-                   background_normal="", background_down="", background_color=rgba_of("#101f31"), color=P["text"],
+                   background_normal="", background_down="", background_color=rgba_of("#d5e0ed"), color=P["text"],
                    option_cls=HudOption)
 
 
@@ -654,7 +654,7 @@ class TDNApp(App):
         """Brand line, subtitle, clock and the status badges (system, live lock, market, mode, feed)."""
         box = HudFrame(padding=(dp(12), dp(8)), spacing=dp(3))
         box.add_widget(AutoLabel(text="[b]Tactical Neural [color=%s]Matrix[/color][/b]" % P["hx_cyan"], font_size=sp(19)))
-        box.add_widget(AutoLabel(text="AI Powered Trading System  v5.7.0 NEON  |  %s" % (
+        box.add_widget(AutoLabel(text="AI Powered Trading System  v5.7.0 LIGHT  |  %s" % (
             "FOREX" if self.market == "FX" else "NSE"), font_size=sp(10), color=P["muted"]))
         self.lbl_clock = AutoLabel(text="", font_size=sp(11), color=P["muted"])
         box.add_widget(self.lbl_clock)
@@ -709,7 +709,7 @@ class TDNApp(App):
         pct_feat = int(round(100.0 * len(TIER_CHARTS[tier]) / float(len(MS_CHARTS))))
         self.lbl_budget_level.text = "[b]Budget Level[/b]  [color=%s]%s[/color]\nFeatures: %d%% (charts %s)" % (
             P["hx_amber"], tier, pct_feat, ", ".join(TIER_CHARTS[tier]))
-        self.meter_budget.set(pct_feat, "#ffc45c")
+        self.meter_budget.set(pct_feat, "#8a5a00")
         # safety panel
         state = "DISARMED" if st["killed"] else ("LOCKED TODAY" if st["locked"] else "ARMED")
         live_txt = "UNLOCKED" if self.live_unlocked else "LOCKED"
@@ -794,6 +794,9 @@ class TDNApp(App):
                           r["name"] not in AGENT_NAMES)
         active = sum(1 for r in table if r["status"] not in ("Standby",))
         self.lbl_agents_head.text = "[b]Active: %d/%d[/b]" % (active, len(table))
+        if hasattr(self, "lbl_ready"):
+            self.lbl_ready.text = ("[b]All %d AI Agents Are Ready for Use[/b]" % len(table)) if active == len(table) \
+                else "[b]%d of %d AI Agents Ready[/b]  (rest on standby: no live data)" % (active, len(table))
         lines = ["[color=%s]#   AGENT  |  STATUS  |  TASK[/color]" % P["hx_muted"]]
         for i, r in enumerate(table[:5]):
             lines.append("%02d  [b]%s[/b]  |  %s  |  %s" % (i + 1, esc(r["name"]), esc(r["status"]), esc(r["task"][:40])))
@@ -1117,7 +1120,7 @@ class TDNApp(App):
     def _screen_agents(self):
         sv, col = scroll_column(spacing=8)
         top = HudFrame(padding=dp(10))
-        top.add_widget(heading("25-AGENT DESK"))
+        top.add_widget(heading("25 AI NEURAL AGENTS"))
         br = BadgeRow()
         br.add_widget(Badge("20 VOTING", "blue"))
         br.add_widget(Badge("5 SUPPORT (NO VOTE)", "amber"))
@@ -1146,6 +1149,12 @@ class TDNApp(App):
                 self.tiles[name] = box
                 grid.add_widget(box)
             col.add_widget(grid)
+        ban = HudFrame(accent=P["up"], padding=dp(10))
+        ban.size_hint_y = None
+        ban.height = dp(64)
+        self.lbl_ready = AutoLabel(text="[b]Agents status: waiting for live data[/b]", font_size=sp(13), valign="middle")
+        ban.add_widget(self.lbl_ready)
+        col.add_widget(ban)
         self._build_desk(col)
         return sv
 

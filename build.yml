@@ -61,8 +61,8 @@ jobs:
             test -s "$PROJ/$m" || { echo "::error::$m is empty"; exit 1; }
           done
           echo "All 20 modules found in $PROJ."
-          grep -q "class AgentBox" "$PROJ/ui_hud.py" && grep -q "class TitleBar" "$PROJ/ui_hud.py" && grep -q "class Splash" "$PROJ/ui_hud.py" && grep -q "NEON" "$PROJ/main.py" || { echo "::error::ui_hud.py / main.py are the OLD design. Upload the new NEON design files."; exit 1; }
-          echo "NEON design files found: AgentBox (25 agent boxes) and Splash are in this build."
+          grep -q "class AgentBox" "$PROJ/ui_hud.py" && grep -q "class TitleBar" "$PROJ/ui_hud.py" && grep -q "class Splash" "$PROJ/ui_hud.py" && grep -q "LIGHT TERMINAL" "$PROJ/ui_hud.py" || { echo "::error::ui_hud.py / main.py are the OLD design. Upload the new LIGHT TERMINAL design files."; exit 1; }
+          echo "LIGHT TERMINAL design files found: AgentBox (25 agent boxes) and Splash are in this build."
           echo "PROJECT_DIR=$PROJ" >> "$GITHUB_ENV"
 
       - name: Safety scan (no secrets in the code)
